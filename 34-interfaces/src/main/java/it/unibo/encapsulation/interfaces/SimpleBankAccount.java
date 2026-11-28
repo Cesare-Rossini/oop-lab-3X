@@ -9,6 +9,9 @@ public class SimpleBankAccount implements BankAccount {
      * - static double ATM_TRANSACTION_FEE = 1: costo delle operazioni via ATM
      */
     private final int id;
+    private double balance;
+    private int transactions;
+    private static double ATM_TRANSACTION_FEE = 1;
 
     /*
      * Creare un costruttore pubblico che prenda in ingresso un intero (ossia l'id
@@ -16,6 +19,7 @@ public class SimpleBankAccount implements BankAccount {
      */
     public SimpleBankAccount(final int id, final double balance) {
         this.id = id;
+        this.balance = balance;
     }
 
     /*
@@ -28,12 +32,12 @@ public class SimpleBankAccount implements BankAccount {
         return this.id;
     }
 
-    public double getBalance() {
-        return 0.0;
+    public int getTransactionsCount() {
+        return transactions;
     }
 
-    public int getTransactionsCount() {
-        return 0;
+    public double getBalance() {
+        return 0.0;
     }
 
     public void deposit(final int id, final double amount) {
@@ -42,6 +46,10 @@ public class SimpleBankAccount implements BankAccount {
          * conto Nota: il deposito va a buon fine solo se l'id utente
          * corrisponde
          */
+        if (this.id == id) {
+            this.balance += amount;
+            this.transactions++;
+        }
     }
 
     public void withdraw(final int id, final double amount) {
@@ -50,6 +58,10 @@ public class SimpleBankAccount implements BankAccount {
          * conto. Note: - Il conto puo' andare in rosso (ammontare negativo) -
          * Il prelievo va a buon fine solo se l'id utente corrisponde
          */
+        if (this.id == id) {
+            this.balance -= amount;
+            this.transactions++;
+        }
     }
 
     public void depositFromATM(final int id, final double amount) {
@@ -59,6 +71,11 @@ public class SimpleBankAccount implements BankAccount {
          * all'uso dell'ATM (bancomat) Nota: il deposito va a buon fine solo se
          * l'id utente corrisponde
          */
+        if (this.id == id) {
+            this.balance += amount;
+            this.balance -= ATM_TRANSACTION_FEE;
+            this.transactions++;
+        }
     }
 
     public void withdrawFromATM(final int id, final double amount) {
@@ -69,11 +86,17 @@ public class SimpleBankAccount implements BankAccount {
          * negativo) - Il prelievo va a buon fine solo se l'id utente
          * corrisponde
          */
+        if (this.id == id) {
+            this.balance -= amount;
+            this.balance -= ATM_TRANSACTION_FEE;
+            this.transactions++;
+        }
     }
 
     public void chargeManagementFees(final int id) {
         /*
          * Riduce il bilancio del conto di un ammontare pari alle spese di gestione
          */
+        //vuoto
     }
 }
